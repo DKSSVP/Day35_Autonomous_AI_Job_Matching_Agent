@@ -1,0 +1,136 @@
+2026-12-01 16:36:40,219 - INFO - Day 35 job search started: https://himalayas.app/jobs
+2026-12-01 16:37:04,959 - ERROR - OpenRouter error: HTTP 429
+2026-12-01 16:37:04,960 - ERROR - Job extraction failed
+Traceback (most recent call last):
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 463, in scrape_jobs
+    jobs = extract_jobs(
+        website_content,
+    ...<2 lines>...
+        known_urls
+    )
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 352, in extract_jobs
+    raise RuntimeError(
+    ...<3 lines>...
+    )
+RuntimeError: OpenRouter request failed with HTTP 429. Check model availability and API quota.
+2026-12-01 16:39:46,677 - INFO - Day 35 job search started: https://himalayas.app/jobs
+2026-12-01 16:39:49,900 - ERROR - OpenRouter error: HTTP 429
+2026-12-01 16:39:49,900 - ERROR - Job extraction failed
+Traceback (most recent call last):
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 463, in scrape_jobs
+    jobs = extract_jobs(
+        website_content,
+    ...<2 lines>...
+        known_urls
+    )
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 352, in extract_jobs
+    raise RuntimeError(
+    ...<3 lines>...
+    )
+RuntimeError: OpenRouter request failed with HTTP 429. Check model availability and API quota.
+2026-12-01 16:39:57,311 - INFO - Day 35 job search started: https://himalayas.app/jobs
+2026-12-01 16:40:00,538 - ERROR - OpenRouter error: HTTP 429
+2026-12-01 16:40:00,538 - ERROR - Job extraction failed
+Traceback (most recent call last):
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 463, in scrape_jobs
+    jobs = extract_jobs(
+        website_content,
+    ...<2 lines>...
+        known_urls
+    )
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 352, in extract_jobs
+    raise RuntimeError(
+    ...<3 lines>...
+    )
+RuntimeError: OpenRouter request failed with HTTP 429. Check model availability and API quota.
+2026-12-01 16:40:27,919 - INFO - Day 35 job search started: https://himalayas.app/jobs
+2026-12-01 16:40:30,786 - ERROR - OpenRouter error: HTTP 429
+2026-12-01 16:40:30,787 - ERROR - Job extraction failed
+Traceback (most recent call last):
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 463, in scrape_jobs
+    jobs = extract_jobs(
+        website_content,
+    ...<2 lines>...
+        known_urls
+    )
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 352, in extract_jobs
+    raise RuntimeError(
+    ...<3 lines>...
+    )
+RuntimeError: OpenRouter request failed with HTTP 429. Check model availability and API quota.
+2026-12-01 16:40:32,172 - INFO - Day 35 job search started: https://himalayas.app/jobs
+2026-12-01 16:40:34,479 - ERROR - OpenRouter error: HTTP 429
+2026-12-01 16:40:34,479 - ERROR - Job extraction failed
+Traceback (most recent call last):
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 463, in scrape_jobs
+    jobs = extract_jobs(
+        website_content,
+    ...<2 lines>...
+        known_urls
+    )
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 352, in extract_jobs
+    raise RuntimeError(
+    ...<3 lines>...
+    )
+RuntimeError: OpenRouter request failed with HTTP 429. Check model availability and API quota.
+2026-12-01 16:41:24,688 - INFO - Day 35 job search started: https://himalayas.app/jobs
+2026-12-01 16:41:28,154 - ERROR - OpenRouter error: HTTP 429
+2026-12-01 16:41:28,155 - ERROR - Job extraction failed
+Traceback (most recent call last):
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 463, in scrape_jobs
+    jobs = extract_jobs(
+        website_content,
+    ...<2 lines>...
+        known_urls
+    )
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 352, in extract_jobs
+    raise RuntimeError(
+    ...<3 lines>...
+    )
+RuntimeError: OpenRouter request failed with HTTP 429. Check model availability and API quota.
+2026-12-01 16:48:33,390 - INFO - Day 35 job search started: https://himalayas.app/jobs
+2026-12-01 16:48:36,662 - WARNING - OpenRouter rate limit: HTTP 429; limit_source=openrouter_free_tier_daily; model=openrouter/free
+2026-12-01 16:50:05,274 - INFO - Day 35 job search started: https://himalayas.app/jobs
+2026-12-01 16:50:09,061 - WARNING - OpenRouter rate limit: HTTP 429; limit_source=openrouter_free_tier_daily; model=openrouter/free
+2026-12-01 16:52:22,570 - INFO - Day 35 job search started: https://himalayas.app/jobs
+2026-12-01 16:52:25,588 - WARNING - OpenRouter rate limit: HTTP 429; limit_source=openrouter_free_tier_daily; model=openrouter/free
+2026-12-01 16:57:29,770 - INFO - Day 35 job search started: https://himalayas.app/jobs
+2026-12-01 16:59:03,252 - INFO - Day 35 completed. Eligible jobs: 0
+2026-12-01 16:59:07,118 - INFO - Day 35 job search started: https://himalayas.app/jobs
+2026-12-01 16:59:21,523 - INFO - Day 35 completed. Eligible jobs: 0
+2026-12-01 16:59:30,710 - INFO - Day 35 job search started: https://himalayas.app/jobs
+2026-12-01 16:59:55,425 - INFO - Day 35 completed. Eligible jobs: 0
+2026-12-01 17:17:24,018 - INFO - Day 35 job search started: https://himalayas.app/jobs
+2026-12-01 17:17:47,637 - INFO - Day 35 completed. Eligible jobs: 0
+2026-12-01 17:23:46,342 - INFO - Context.dev diagnostic completed: pages=1 chars=18412 urls=95
+2026-12-01 17:25:14,391 - INFO - Context.dev diagnostic completed: pages=1 chars=17199 urls=108
+2026-12-01 17:26:47,755 - INFO - Context.dev diagnostic completed: pages=1 chars=19983 urls=88
+2026-12-01 17:27:53,180 - INFO - Context.dev diagnostic completed: pages=1 chars=12954 urls=40
+2026-12-01 17:39:36,248 - INFO - Day 35 job search started: https://himalayas.app/jobs
+2026-12-01 17:39:51,858 - INFO - Day 35 job search started: https://himalayas.app/jobs
+2026-12-01 17:39:59,063 - INFO - Day 35 completed. Eligible jobs: 0
+2026-12-01 17:41:19,143 - INFO - Day 35 completed. Eligible jobs: 0
+2026-12-01 17:49:35,967 - INFO - Day 35 job search started: https://himalayas.app/jobs
+2026-12-01 17:56:55,524 - ERROR - Job extraction failed
+Traceback (most recent call last):
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 591, in scrape_jobs
+    jobs = extract_jobs(
+        website_content,
+    ...<2 lines>...
+        known_urls
+    )
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 498, in extract_jobs
+    raise ValueError(
+        "OpenRouter returned empty content."
+    )
+ValueError: OpenRouter returned empty content.
+2026-12-01 18:11:58,874 - INFO - Day 35 run started: source=https://himalayas.app/jobs/worldwide/machine-learning max_detail_pages=1 model=openrouter/free
+2026-12-01 18:12:01,940 - INFO - Vacancy detail 1/1 processed; india_eligible=True; url=https://himalayas.app/companies/hire-initiatives-inc/jobs/staff-machine-learning-engineer
+2026-12-01 18:12:24,163 - INFO - Day 35 completed: discovered=20 detail_scraped=1 eligible=1
+2026-12-01 18:25:49,148 - INFO - Day 35 run started: source=https://himalayas.app/jobs/worldwide/machine-learning max_detail_pages=5
+2026-12-01 18:25:52,026 - INFO - Vacancy 1/5 processed; India eligible=True
+2026-12-01 18:26:04,189 - INFO - Vacancy 2/5 processed; India eligible=True
+2026-12-01 18:26:15,528 - INFO - Vacancy 3/5 processed; India eligible=True
+2026-12-01 18:26:26,660 - INFO - Vacancy 4/5 processed; India eligible=True
+2026-12-01 18:26:38,180 - INFO - Vacancy 5/5 processed; India eligible=False
+2026-12-01 18:28:29,962 - INFO - Day 35 completed: discovered=20 scraped=5 eligible=4
