@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,183 +6,348 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#0b1220">
   <title>Talent Scout | Day 35</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/static/style.css">
+
+  <link rel="stylesheet" href="/static/style.css?v=3.1">
 </head>
+
 <body>
-  <div class="app-shell">
-    <aside class="sidebar">
-      <a class="brand" href="/">
-        <span class="brand-mark">TS</span>
-        <span><strong>Talent Scout</strong><small>Autonomous sourcing</small></span>
-      </a>
-      <div class="side-label">WORKSPACE</div>
-      <a class="nav-link active" href="#overview"><span class="nav-icon">▦</span> Overview</a>
-      <a class="nav-link" href="#search-panel"><span class="nav-icon">⌕</span> Discover jobs</a>
-      <a class="nav-link" href="#results-section"><span class="nav-icon">▤</span> Job results</a>
-      <div class="sidebar-bottom">
-        <div class="pipeline-card">
-          <span class="pulse-dot"></span>
-          <div><strong>Pipeline</strong><small>Context.dev → OpenRouter</small></div>
-        </div>
-        <div class="side-footer">DAY 35 · GENAI ENGINEERING</div>
-      </div>
-    </aside>
+<div class="app-shell">
 
-    <main class="main-content">
-      <header class="topbar">
+  <aside class="sidebar">
+    <a class="brand" href="/">
+      <span class="brand-mark">TS</span>
+      <span>
+        <strong>Talent Scout</strong>
+        <small>Autonomous sourcing</small>
+      </span>
+    </a>
+
+    <div class="side-label">WORKSPACE</div>
+
+    <a class="nav-link active" href="#overview">
+      <span class="nav-icon">▦</span> Overview
+    </a>
+
+    <a class="nav-link" href="#search-panel">
+      <span class="nav-icon">⌕</span> Discover jobs
+    </a>
+
+    <a class="nav-link" href="#results-section">
+      <span class="nav-icon">▤</span> Job results
+    </a>
+
+    <div class="sidebar-bottom">
+      <div class="pipeline-card">
+        <span class="pulse-dot"></span>
         <div>
-          <div class="eyebrow">TALENT INTELLIGENCE / DAY 35</div>
-          <h1>Job discovery workspace</h1>
-          <p class="page-subtitle">Find IT opportunities, verify India eligibility, and structure vacancies with AI.</p>
+          <strong>Pipeline</strong>
+          <small>Himalayas API → Context.dev → OpenRouter</small>
         </div>
-        <div class="topbar-right">
-          <div class="status-pill" id="system-status"><span class="status-dot"></span><span>Checking services</span></div>
-          <button class="icon-button" id="refresh-health" title="Refresh service status" aria-label="Refresh service status">↻</button>
+      </div>
+
+      <div class="side-footer">DAY 35 · GENAI ENGINEERING</div>
+    </div>
+  </aside>
+
+  <main class="main-content">
+
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">TALENT INTELLIGENCE / DAY 35</div>
+        <h1>Job discovery workspace</h1>
+        <p class="page-subtitle">
+          Search IT opportunities, verify India eligibility, and structure vacancies with AI.
+        </p>
+      </div>
+
+      <div class="topbar-right">
+        <div class="status-pill" id="system-status">
+          <span class="status-dot"></span>
+          <span>Checking services</span>
         </div>
-      </header>
 
-      <section class="stats-grid" id="overview">
-        <article class="stat-card">
-          <div class="stat-top"><span>Jobs discovered</span><span class="stat-icon violet">⌕</span></div>
-          <div class="stat-value" id="stat-discovered">—</div>
-          <div class="stat-note">From the source listing page</div>
-        </article>
-        <article class="stat-card">
-          <div class="stat-top"><span>Detail pages scraped</span><span class="stat-icon blue">▤</span></div>
-          <div class="stat-value" id="stat-scraped">—</div>
-          <div class="stat-note">Individual vacancy pages</div>
-        </article>
-        <article class="stat-card">
-          <div class="stat-top"><span>India eligible</span><span class="stat-icon green">✓</span></div>
-          <div class="stat-value" id="stat-eligible">—</div>
-          <div class="stat-note">Verified from location requirements</div>
-        </article>
-        <article class="stat-card">
-          <div class="stat-top"><span>AI extracted</span><span class="stat-icon amber">✧</span></div>
-          <div class="stat-value" id="stat-extracted">—</div>
-          <div class="stat-note">Validated structured vacancies</div>
-        </article>
-      </section>
+        <button
+          class="icon-button"
+          id="refresh-health"
+          title="Refresh service status"
+          aria-label="Refresh service status">
+          ↻
+        </button>
+      </div>
+    </header>
 
-      <section class="workspace-grid">
-        <article class="panel search-panel" id="search-panel">
-          <div class="panel-heading">
-            <div>
-              <div class="section-kicker">AUTONOMOUS SCRAPER</div>
-              <h2>Configure a discovery run</h2>
-              <p>Choose a Himalayas IT category and let the agent process the job detail pages.</p>
-            </div>
-            <span class="step-badge">01 / RUN</span>
-          </div>
+    <section class="stats-grid" id="overview">
 
-          <form id="scrape-form">
-            <label for="source-url">Himalayas source URL</label>
-            <div class="input-wrap">
-              <span class="input-prefix">↗</span>
-              <input id="source-url" name="source_url" type="url" required
-                value="https://himalayas.app/jobs/worldwide/machine-learning"
-                placeholder="https://himalayas.app/jobs/...">
-            </div>
-            <div class="field-help">Use a Himalayas job category or listing URL. Only Himalayas is accepted.</div>
+      <article class="stat-card">
+        <div class="stat-top">
+          <span>Jobs discovered</span>
+          <span class="stat-icon violet">⌕</span>
+        </div>
+        <div class="stat-value" id="stat-discovered">—</div>
+        <div class="stat-note">Jobs returned by Himalayas API</div>
+      </article>
 
-            <div class="form-row">
-              <div class="field-group">
-                <label for="max-pages">Maximum job detail pages</label>
-                <select id="max-pages" name="max_pages">
-                  <option value="1">1 page</option>
-                  <option value="2">2 pages</option>
-                  <option value="3">3 pages</option>
-                  <option value="4">4 pages</option>
-                  <option value="5" selected>5 pages</option>
-                </select>
-              </div>
-              <div class="field-group">
-                <label>Target market</label>
-                <div class="fixed-value"><span class="india-flag">IN</span> India only <span class="lock">●</span></div>
-              </div>
-            </div>
+      <article class="stat-card">
+        <div class="stat-top">
+          <span>Detail pages scraped</span>
+          <span class="stat-icon blue">▤</span>
+        </div>
+        <div class="stat-value" id="stat-scraped">—</div>
+        <div class="stat-note">Individual vacancy pages</div>
+      </article>
 
-            <label for="keywords">IT role keywords</label>
-            <textarea id="keywords" rows="3">Machine Learning Engineer, AI Engineer, Software Engineer, Python Developer, Java Developer, Full Stack Developer, Backend Developer, Frontend Developer</textarea>
-            <div class="field-help">Separate keywords with commas. The AI extracts only vacancies found in the scraped pages.</div>
+      <article class="stat-card">
+        <div class="stat-top">
+          <span>India eligible</span>
+          <span class="stat-icon green">✓</span>
+        </div>
+        <div class="stat-value" id="stat-eligible">—</div>
+        <div class="stat-note">Verified using location restrictions</div>
+      </article>
 
-            <button class="primary-button" id="start-button" type="submit">
-              <span class="button-symbol">✦</span><span id="start-button-text">Start discovery</span><span class="button-arrow">→</span>
-            </button>
-          </form>
-          <div class="run-message" id="run-message" role="status" aria-live="polite"></div>
-        </article>
+      <article class="stat-card">
+        <div class="stat-top">
+          <span>AI extracted</span>
+          <span class="stat-icon amber">✧</span>
+        </div>
+        <div class="stat-value" id="stat-extracted">—</div>
+        <div class="stat-note">Validated structured vacancies</div>
+      </article>
 
-        <article class="panel activity-panel">
-          <div class="panel-heading compact">
-            <div>
-              <div class="section-kicker">LIVE WORKFLOW</div>
-              <h2>Agent activity</h2>
-            </div>
-            <span class="live-label"><span class="pulse-dot"></span> LIVE</span>
-          </div>
-          <div class="workflow">
-            <div class="workflow-item" id="step-listing">
-              <div class="workflow-marker">1</div>
-              <div class="workflow-copy"><strong>Discover listing</strong><small>Context.dev reads the category page</small></div>
-              <span class="step-state">Waiting</span>
-            </div>
-            <div class="workflow-line"></div>
-            <div class="workflow-item" id="step-details">
-              <div class="workflow-marker">2</div>
-              <div class="workflow-copy"><strong>Read job details</strong><small>Collect direct vacancy pages</small></div>
-              <span class="step-state">Waiting</span>
-            </div>
-            <div class="workflow-line"></div>
-            <div class="workflow-item" id="step-eligibility">
-              <div class="workflow-marker">3</div>
-              <div class="workflow-copy"><strong>Verify India eligibility</strong><small>Check location requirements</small></div>
-              <span class="step-state">Waiting</span>
-            </div>
-            <div class="workflow-line"></div>
-            <div class="workflow-item" id="step-ai">
-              <div class="workflow-marker">4</div>
-              <div class="workflow-copy"><strong>Structure with OpenRouter</strong><small>Validate vacancy fields with Pydantic</small></div>
-              <span class="step-state">Waiting</span>
-            </div>
-          </div>
-          <div class="workflow-foot"><span class="mini-shield">✓</span> India eligibility is checked before AI extraction.</div>
-        </article>
-      </section>
+    </section>
 
-      <section class="panel results-panel" id="results-section">
-        <div class="results-heading">
+    <section class="workspace-grid">
+
+      <article class="panel search-panel" id="search-panel">
+
+        <div class="panel-heading">
           <div>
-            <div class="section-kicker">DISCOVERED OPPORTUNITIES</div>
-            <h2>Job results <span class="result-count" id="result-count">0</span></h2>
-            <p>Structured vacancies that passed the India eligibility check.</p>
+            <div class="section-kicker">AUTONOMOUS SCRAPER</div>
+            <h2>Configure a discovery run</h2>
+            <p>
+              Enter a job role. The agent will discover relevant vacancies from Himalayas.
+            </p>
           </div>
-          <div class="results-actions">
-            <div class="search-box"><span>⌕</span><input id="filter-input" type="search" placeholder="Search title, company, skill..."></div>
-            <button class="secondary-button" id="load-results">Load saved</button>
-            <button class="secondary-button export-button" id="export-results" disabled>↓ Export JSON</button>
-          </div>
-        </div>
-        <div class="results-meta" id="results-meta">
-          <span class="meta-dot"></span> No discovery run loaded yet
-        </div>
-        <div class="empty-state" id="empty-state">
-          <div class="empty-illustration"><span>⌕</span></div>
-          <h3>Your next opportunity starts here</h3>
-          <p>Start a discovery run to collect and verify India-eligible IT vacancies.</p>
-        </div>
-        <div class="jobs-list" id="jobs-list"></div>
-      </section>
 
-      <footer class="page-footer">
-        <span>Talent Scout <b>·</b> Day 35 Autonomous Talent Scraping Agent</span>
-        <span>Context.dev <i>×</i> OpenRouter <i>×</i> Pydantic</span>
-      </footer>
-    </main>
-  </div>
-  <script src="/static/script.js" defer></script>
+          <span class="step-badge">01 / RUN</span>
+        </div>
+
+        <form id="scrape-form">
+
+          <label for="source-url">Himalayas source URL</label>
+
+          <div class="input-wrap">
+            <span class="input-prefix">↗</span>
+
+            <input
+              id="source-url"
+              name="source_url"
+              type="url"
+              value="https://himalayas.app/jobs/countries/india"
+              readonly
+              aria-readonly="true">
+          </div>
+
+          <div class="field-help">
+            Fixed source: Himalayas India jobs. The job role below controls search relevance.
+          </div>
+
+          <div class="form-row">
+
+            <div class="field-group">
+              <label for="max-pages">Maximum job detail pages</label>
+
+              <select id="max-pages" name="max_pages">
+                <option value="1">1 page</option>
+                <option value="2">2 pages</option>
+                <option value="3">3 pages</option>
+                <option value="4">4 pages</option>
+                <option value="5" selected>5 pages</option>
+              </select>
+            </div>
+
+            <div class="field-group">
+              <label>Target market</label>
+
+              <div class="fixed-value">
+                <span class="india-flag">IN</span>
+                India only
+                <span class="lock">●</span>
+              </div>
+            </div>
+
+          </div>
+
+          <label for="keywords">Job role to search</label>
+
+          <input
+            id="keywords"
+            name="keywords"
+            type="text"
+            value="AI Engineer"
+            placeholder="Example: Frontend Developer, Java Developer"
+            required>
+
+          <div class="field-help">
+            Enter one role. Examples: AI Engineer, Frontend Developer, Backend Developer, Java Developer, Python Developer.
+          </div>
+
+          <button class="primary-button" id="start-button" type="submit">
+            <span class="button-symbol">✦</span>
+            <span id="start-button-text">Start discovery</span>
+            <span class="button-arrow">→</span>
+          </button>
+
+        </form>
+
+        <div class="run-message" id="run-message" role="status" aria-live="polite"></div>
+
+      </article>
+
+      <article class="panel activity-panel">
+
+        <div class="panel-heading compact">
+          <div>
+            <div class="section-kicker">LIVE WORKFLOW</div>
+            <h2>Agent activity</h2>
+          </div>
+
+          <span class="live-label">
+            <span class="pulse-dot"></span> LIVE
+          </span>
+        </div>
+
+        <div class="workflow">
+
+          <div class="workflow-item" id="step-listing">
+            <div class="workflow-marker">1</div>
+            <div class="workflow-copy">
+              <strong>Discover job listings</strong>
+              <small>Himalayas Jobs API searches the requested role</small>
+            </div>
+            <span class="step-state">Waiting</span>
+          </div>
+
+          <div class="workflow-line"></div>
+
+          <div class="workflow-item" id="step-eligibility">
+            <div class="workflow-marker">2</div>
+            <div class="workflow-copy">
+              <strong>Verify India eligibility</strong>
+              <small>Filter using locationRestrictions</small>
+            </div>
+            <span class="step-state">Waiting</span>
+          </div>
+
+          <div class="workflow-line"></div>
+
+          <div class="workflow-item" id="step-details">
+            <div class="workflow-marker">3</div>
+            <div class="workflow-copy">
+              <strong>Scrape job details</strong>
+              <small>Context.dev reads individual vacancy pages</small>
+            </div>
+            <span class="step-state">Waiting</span>
+          </div>
+
+          <div class="workflow-line"></div>
+
+          <div class="workflow-item" id="step-ai">
+            <div class="workflow-marker">4</div>
+            <div class="workflow-copy">
+              <strong>Structure with OpenRouter</strong>
+              <small>Extract vacancy fields and validate with Pydantic</small>
+            </div>
+            <span class="step-state">Waiting</span>
+          </div>
+
+        </div>
+
+        <div class="workflow-foot">
+          <span class="mini-shield">✓</span>
+          India eligibility is checked before AI extraction.
+        </div>
+
+      </article>
+
+    </section>
+
+    <section class="panel results-panel" id="results-section">
+
+      <div class="results-heading">
+
+        <div>
+          <div class="section-kicker">DISCOVERED OPPORTUNITIES</div>
+
+          <h2>
+            Job results
+            <span class="result-count" id="result-count">0</span>
+          </h2>
+
+          <p>Vacancies that passed the India eligibility check.</p>
+        </div>
+
+        <div class="results-actions">
+
+          <div class="search-box">
+            <span>⌕</span>
+            <input
+              id="filter-input"
+              type="search"
+              placeholder="Search title, company, skill...">
+          </div>
+
+          <button class="secondary-button" id="load-results">
+            Load saved
+          </button>
+
+          <button class="secondary-button export-button" id="export-results" disabled>
+            ↓ Export JSON
+          </button>
+
+        </div>
+
+      </div>
+
+      <div class="results-meta" id="results-meta">
+        <span class="meta-dot"></span>
+        No discovery run loaded yet
+      </div>
+
+      <div class="empty-state" id="empty-state">
+        <div class="empty-illustration">
+          <span>⌕</span>
+        </div>
+
+        <h3>Your next opportunity starts here</h3>
+
+        <p>
+          Enter a job role to discover matching India-eligible vacancies.
+        </p>
+      </div>
+
+      <div class="jobs-list" id="jobs-list"></div>
+
+    </section>
+
+    <footer class="page-footer">
+      <span>
+        Talent Scout <b>·</b> Day 35 Autonomous Talent Scraping Agent
+      </span>
+
+      <span>
+        Himalayas API <i>×</i> Context.dev <i>×</i> OpenRouter <i>×</i> Pydantic
+      </span>
+    </footer>
+
+  </main>
+</div>
+
+<script src="/static/script.js?v=3.1" defer></script>
+
 </body>
 </html>

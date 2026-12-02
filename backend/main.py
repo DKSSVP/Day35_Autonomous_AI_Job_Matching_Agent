@@ -1,3 +1,4 @@
+
 import json
 import logging
 import os
@@ -13,14 +14,15 @@ from dotenv import load_dotenv
 from fastapi import FastAPI, HTTPException
 from fastapi.responses import FileResponse
 from fastapi.staticfiles import StaticFiles
-from pydantic import BaseModel, Field, HttpUrl
+from pydantic import BaseModel, Field
 
 
-# --------------------------------------------------
+# ==================================================
 # 1. CONFIGURATION
-# --------------------------------------------------
+# ==================================================
 
 BASE_DIR = Path(__file__).resolve().parent.parent
+
 FRONTEND_DIR = BASE_DIR / "frontend"
 RESULTS_DIR = BASE_DIR / "results"
 LOGS_DIR = BASE_DIR / "logs"
@@ -33,21 +35,38 @@ load_dotenv(BASE_DIR / ".env")
 CONTEXT_API_KEY = os.getenv("CONTEXT_DEV_API_KEY")
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY")
 
-CONTEXT_URL = "https://api.context.dev/v1/web/crawl"
-OPENROUTER_URL = "https://openrouter.ai/api/v1/chat/completions"
-OPENROUTER_MODEL = "openrouter/free"
-
-DEFAULT_SOURCE_URL = (
-    "https://himalayas.app/jobs/worldwide/machine-learning"
+HIMALAYAS_SEARCH_API = (
+    "https://himalayas.app/jobs/api/search"
 )
 
+DEFAULT_SOURCE_URL = (
+    "https://himalayas.app/jobs/countries/india"
+)
+
+CONTEXT_URL = (
+    "https://api.context.dev/v1/web/crawl"
+)
+
+OPENROUTER_URL = (
+    "https://openrouter.ai/api/v1/chat/completions"
+)
+
+OPENROUTER_MODEL = "openrouter/free"
+
 MAX_DETAIL_PAGES = 5
-MAX_LISTING_CONTENT_LENGTH = 30000
-MAX_DETAIL_CONTENT_PER_JOB = 12000
-MAX_TOTAL_DETAIL_CONTENT = 50000
+
+MAX_DETAIL_CONTENT_LENGTH = 7000
+
+MAX_TOTAL_DETAIL_CONTENT = 35000
 
 DASHBOARD_URL = "http://127.0.0.1:8000"
 
+REQUEST_TIMEOUT = 60
+
+
+# ==================================================
+# 2. LOGGING
+# ==================================================
 
 logging.basicConfig(
     filename=LOGS_DIR / "day35.log",
@@ -58,65 +77,74 @@ logging.basicConfig(
 logger = logging.getLogger(__name__)
 
 
-# --------------------------------------------------
-# 2. PYDANTIC MODELS
-# --------------------------------------------------
+# ==================================================
+# 3. PYDANTIC MODELS
+# ==================================================
 
 class JobVacancy(BaseModel):
+
     job_title: str
+
     company: str = "Not specified"
+
     location: str = "Not specified"
+
     skills: list[str] = Field(default_factory=list)
+
     experience: str = "Not specified"
+
     job_description: str = "Not specified"
+
     source_url: str
+
     india_eligible: bool = True
+
     eligibility_reason: str
 
 
 class JobSearchRequest(BaseModel):
-    source_url: HttpUrl = DEFAULT_SOURCE_URL
+
+    source_url: str = DEFAULT_SOURCE_URL
 
     keywords: list[str] = Field(
-        default_factory=lambda: [
-            "Machine Learning Engineer",
-            "AI Engineer",
-            "Software Engineer",
-            "Python Developer",
-            "Java Developer",
-            "Full Stack Developer",
-            "Backend Developer",
-            "Frontend Developer",
-        ]
+        default_factory=lambda: ["AI Engineer"]
     )
 
     max_pages: int = Field(
         default=5,
         ge=1,
-        le=MAX_DETAIL_PAGES
+        le=MAX_DETAIL_PAGES,
     )
 
 
 class JobSearchResponse(BaseModel):
+
     industry: str
+
     target_country: str
+
     source_url: str
+
     generated_at: str
 
     total_pages_scraped: int
+
     total_jobs_extracted: int
+
     total_india_eligible: int
 
     total_listing_pages_scraped: int
+
     total_job_pages_scraped: int
+
     total_jobs_discovered: int
 
     jobs: list[JobVacancy]
 
 
-# --------------------------------------------------
-# 3. FASTAPI APPLICATION
-# --------------------------------------------------
+# ==================================================
+# 4. FASTAPI APPLICATION
+# ==================================================
 
 app = FastAPI(
     title="Day 35 - Autonomous Talent Scraping Agent",
@@ -124,7 +152,7 @@ app = FastAPI(
         "Himalayas job discovery using Context.dev, "
         "OpenRouter, and Pydantic validation."
     ),
-    version="2.0.0",
+    version="3.2.0",
 )
 
 app.mount(
@@ -136,45 +164,162 @@ app.mount(
 
 @app.get("/", include_in_schema=False)
 def dashboard():
-    return FileResponse(FRONTEND_DIR / "index.html")
+
+    return FileResponse(
+        FRONTEND_DIR / "index.html"
+    )
 
 
 @app.get("/api/health")
 def health_check():
+
     return {
         "status": "healthy",
         "project": "Day 35 Autonomous Talent Scraping Agent",
         "context_dev_configured": bool(CONTEXT_API_KEY),
         "openrouter_configured": bool(OPENROUTER_API_KEY),
         "openrouter_model": OPENROUTER_MODEL,
+        "himalayas_api": HIMALAYAS_SEARCH_API,
         "default_source_url": DEFAULT_SOURCE_URL,
     }
 
 
-# --------------------------------------------------
-# 4. SOURCE URL VALIDATION
-# --------------------------------------------------
+# ==================================================
+# 5. HIMALAYAS JOB DISCOVERY
+# ==================================================
 
-def validate_himalayas_url(url: str) -> None:
+def search_himalayas_jobs(
+    role: str,
+) -> tuple[list[dict], int]:
 
-    parsed = urlparse(url)
+    params = {
+        "q": role,
+        "country": "IN",
+        "page": 1,
+    }
 
-    if parsed.scheme != "https" or parsed.hostname not in {
-        "himalayas.app",
-        "www.himalayas.app",
-    }:
+    headers = {
+        "User-Agent": "Day35-Autonomous-Talent-Agent/3.2",
+        "Accept": "application/json",
+    }
+
+    logger.info(
+        "Searching Himalayas: role=%s country=IN",
+        role,
+    )
+
+    response = requests.get(
+        HIMALAYAS_SEARCH_API,
+        params=params,
+        headers=headers,
+        timeout=REQUEST_TIMEOUT,
+    )
+
+    response.raise_for_status()
+
+    data = response.json()
+
+    if not isinstance(data, dict):
+
         raise ValueError(
-            "Only HTTPS Himalayas job URLs are accepted."
+            "Himalayas returned an unexpected response."
         )
 
+    jobs = data.get("jobs", [])
 
-# --------------------------------------------------
-# 5. CONTEXT.DEV SCRAPING
-# --------------------------------------------------
+    if not isinstance(jobs, list):
 
-def context_crawl_one_page(url: str) -> tuple[str, set[str]]:
+        raise ValueError(
+            "Himalayas response does not contain a valid jobs list."
+        )
+
+    total_count = int(
+        data.get("totalCount", len(jobs))
+    )
+
+    logger.info(
+        "Himalayas returned %s jobs on page 1; total=%s",
+        len(jobs),
+        total_count,
+    )
+
+    return jobs, total_count
+
+
+# ==================================================
+# 6. INDIA ELIGIBILITY FILTER
+# ==================================================
+
+def check_india_eligibility(
+    job: dict,
+) -> tuple[bool, str]:
+
+    restrictions = job.get(
+        "locationRestrictions"
+    ) or []
+
+    if not isinstance(restrictions, list):
+
+        return (
+            False,
+            "Location restrictions are unavailable.",
+        )
+
+    normalized = [
+        str(location).strip().casefold()
+        for location in restrictions
+    ]
+
+    if "india" in normalized:
+
+        if len(normalized) > 1:
+
+            return (
+                True,
+                "Himalayas lists India among the permitted countries.",
+            )
+
+        return (
+            True,
+            "Himalayas lists India as the permitted country.",
+        )
+
+    return (
+        False,
+        "India is not listed in the permitted locations.",
+    )
+
+
+# ==================================================
+# 7. JOB URL VALIDATION
+# ==================================================
+
+def validate_job_url(url: str) -> bool:
+
+    try:
+
+        parsed = urlparse(url)
+
+        return (
+            parsed.scheme == "https"
+            and parsed.hostname == "himalayas.app"
+            and parsed.path.startswith("/companies/")
+            and "/jobs/" in parsed.path
+        )
+
+    except Exception:
+
+        return False
+
+
+# ==================================================
+# 8. CONTEXT.DEV JOB PAGE SCRAPING
+# ==================================================
+
+def context_crawl_one_page(url: str) -> str:
 
     if not CONTEXT_API_KEY:
+
         raise ValueError(
             "CONTEXT_DEV_API_KEY is missing in .env."
         )
@@ -199,22 +344,11 @@ def context_crawl_one_page(url: str) -> tuple[str, set[str]]:
         timeout=180,
     )
 
-    if not response.ok:
-        logger.error(
-            "Context.dev returned HTTP %s for %s",
-            response.status_code,
-            url,
-        )
-
-        raise RuntimeError(
-            f"Context.dev request failed with HTTP "
-            f"{response.status_code}."
-        )
+    response.raise_for_status()
 
     data = response.json()
 
     content_parts = []
-    found_urls = set()
 
     for page in data.get("results", []):
 
@@ -226,181 +360,91 @@ def context_crawl_one_page(url: str) -> tuple[str, set[str]]:
         markdown = page.get("markdown") or ""
 
         if isinstance(markdown, dict):
-            markdown = markdown.get("markdown", "")
 
-        if not isinstance(markdown, str) or not markdown.strip():
-            continue
+            markdown = markdown.get(
+                "markdown",
+                "",
+            )
 
-        actual_page_url = metadata.get("url") or url
+        if isinstance(markdown, str) and markdown.strip():
 
-        content_parts.append(
-            f"\nSOURCE PAGE: {actual_page_url}\n{markdown}"
-        )
+            actual_url = metadata.get("url") or url
 
-        found_urls.add(actual_page_url)
-
-        links = re.findall(
-            r"\]\((https?://[^)\s]+)\)",
-            markdown
-        )
-
-        for linked_url in links:
-            found_urls.add(linked_url.rstrip(".,;"))
+            content_parts.append(
+                f"SOURCE PAGE: {actual_url}\n{markdown}"
+            )
 
     if not content_parts:
+
         raise ValueError(
-            f"Context.dev returned no readable Markdown for {url}."
+            f"Context.dev returned no readable content for {url}."
         )
 
-    return "\n\n".join(content_parts), found_urls
+    return "\n\n".join(content_parts)
 
 
-def find_vacancy_urls(listing_markdown: str) -> list[str]:
+# ==================================================
+# 9. OPENROUTER RESPONSE HELPERS
+# ==================================================
 
-    candidates = re.findall(
-        r"\]\((https?://[^)\s]+)\)",
-        listing_markdown
-    )
+def extract_openrouter_text(message: dict) -> str:
 
-    vacancies = []
-    seen = set()
+    content = message.get("content")
 
-    for candidate in candidates:
+    if isinstance(content, str):
 
-        candidate = candidate.rstrip(".,;")
-        parsed = urlparse(candidate)
+        return content.strip()
 
-        if parsed.scheme != "https":
-            continue
+    if isinstance(content, list):
 
-        if parsed.hostname not in {
-            "himalayas.app",
-            "www.himalayas.app",
-        }:
-            continue
+        text_parts = []
 
-        if not re.fullmatch(
-            r"/companies/[^/]+/jobs/[^/?#]+/?",
-            parsed.path
-        ):
-            continue
+        for item in content:
 
-        normalized = (
-            f"https://himalayas.app"
-            f"{parsed.path.rstrip('/')}"
+            if isinstance(item, dict):
+
+                if item.get("type") == "text":
+
+                    text_parts.append(
+                        item.get("text", "")
+                    )
+
+            elif isinstance(item, str):
+
+                text_parts.append(item)
+
+        return "\n".join(text_parts).strip()
+
+    return ""
+
+
+def remove_markdown_fences(text: str) -> str:
+
+    text = text.strip()
+
+    if text.startswith("```"):
+
+        text = re.sub(
+            r"^```(?:json)?\s*|\s*```$",
+            "",
+            text,
+            flags=re.IGNORECASE,
         )
 
-        if normalized not in seen:
-            seen.add(normalized)
-            vacancies.append(normalized)
-
-    return vacancies
+    return text.strip()
 
 
-# --------------------------------------------------
-# 6. INDIA ELIGIBILITY VERIFICATION
-# --------------------------------------------------
-
-def extract_location_requirements(markdown: str) -> str:
-
-    match = re.search(
-        r"(?:^|\n)#{2,4}\s*Location requirements\s*\n"
-        r"(.*?)(?=\n#{2,4}\s|\Z)",
-        markdown,
-        flags=re.IGNORECASE | re.DOTALL,
-    )
-
-    return match.group(1).strip() if match else ""
-
-
-def determine_india_eligibility(
-    location_requirements: str
-) -> tuple[bool, str]:
-
-    text = re.sub(
-        r"\bSuggest an edit\b",
-        "",
-        location_requirements,
-        flags=re.IGNORECASE
-    )
-
-    text = re.sub(r"\s+", " ", text).strip()
-    normalized = text.casefold()
-
-    if not text:
-        return (
-            False,
-            "India eligibility is not stated in the job's "
-            "location requirements."
-        )
-
-    explicit_exclusions = (
-        "not open to candidates from india",
-        "india is not eligible",
-        "excluding india",
-        "excluding candidates from india",
-        "unavailable in india",
-    )
-
-    if any(
-        phrase in normalized
-        for phrase in explicit_exclusions
-    ):
-        return False, text
-
-    global_phrases = (
-        "open to candidates from all countries",
-        "candidates from all countries",
-        "all countries",
-        "worldwide",
-        "global applicants",
-        "globally",
-    )
-
-    if any(
-        phrase in normalized
-        for phrase in global_phrases
-    ):
-        return True, text
-
-    india_patterns = (
-        r"\bindia\b",
-        r"\bindian applicants\b",
-        r"\bcandidates based in india\b",
-        r"\bapplicants based in india\b",
-    )
-
-    if any(
-        re.search(pattern, normalized)
-        for pattern in india_patterns
-    ):
-
-        restrictive_only = re.search(
-            r"\b(?:only|exclusively)\b",
-            normalized
-        )
-
-        if restrictive_only and not re.search(
-            r"\b(?:india only|only india|india-based candidates only)\b",
-            normalized,
-        ):
-            return False, text
-
-        return True, text
-
-    return False, text
-
-
-# --------------------------------------------------
-# 7. OPENROUTER STRUCTURED EXTRACTION
-# --------------------------------------------------
+# ==================================================
+# 10. OPENROUTER STRUCTURED EXTRACTION
+# ==================================================
 
 def extract_jobs_with_openrouter(
     eligible_job_pages: list[dict],
-    keywords: list[str]
+    role: str,
 ) -> list[JobVacancy]:
 
     if not OPENROUTER_API_KEY:
+
         raise ValueError(
             "OPENROUTER_API_KEY is missing in .env."
         )
@@ -411,62 +455,130 @@ def extract_jobs_with_openrouter(
         "X-Title": "Day 35 Autonomous Talent Scraping Agent",
     }
 
+    # Keep the input compact to reduce token consumption.
+    compact_pages = []
+
+    for page in eligible_job_pages:
+
+        compact_pages.append({
+
+            "job_title": page.get("job_title"),
+
+            "company": page.get("company"),
+
+            "source_url": page.get("source_url"),
+
+            "location_restrictions": (
+                page.get("location_restrictions", [])
+            ),
+
+            "seniority": page.get("seniority", []),
+
+            "employment_type": page.get("employment_type"),
+
+            "categories": page.get("categories", []),
+
+            "description_excerpt": (
+                page.get("description_excerpt", "")[:500]
+            ),
+
+            "job_page_content": (
+                page.get("markdown", "")[:MAX_DETAIL_CONTENT_LENGTH]
+            ),
+
+            "eligibility_reason": (
+                page.get("eligibility_reason")
+            ),
+
+        })
+
     system_prompt = """
-You are an IT recruitment data extraction assistant.
+You are an enterprise IT recruitment data extraction assistant.
 
-Extract structured vacancy records ONLY from the supplied
-individual Himalayas job pages.
+Extract structured vacancy information from the supplied job pages.
 
-Return only a valid JSON object with a top-level jobs array.
+Return ONLY a valid JSON object in this exact structure:
 
-Each job must contain:
-job_title, company, location, skills, experience,
-job_description, source_url, india_eligible,
-eligibility_reason.
+{
+  "jobs": [
+    {
+      "job_title": "AI Engineer",
+      "company": "Example Company",
+      "location": "India",
+      "skills": ["Python", "Machine Learning"],
+      "experience": "3 years",
+      "job_description": "A concise summary of the job.",
+      "source_url": "Exact supplied URL",
+      "india_eligible": true,
+      "eligibility_reason": "India is an accepted location."
+    }
+  ]
+}
 
-Rules:
-1. Extract only genuine IT, software development, AI,
-   data, or engineering vacancies.
-2. Do not invent missing information.
-3. Use the exact supplied vacancy URL as source_url.
-4. The supplied location_requirements_verified field
-   is authoritative for India eligibility.
-5. Every supplied page has already passed India eligibility.
-   Set india_eligible to true.
-6. Do not treat generic remote as proof of eligibility.
-7. Use Not specified for missing text fields.
-8. Use an empty list when skills are unavailable.
-9. Do not create duplicate records.
-10. Return JSON only.
+STRICT OUTPUT RULES:
+
+1. Extract only genuine IT/software vacancies.
+2. Never invent job information.
+3. Use the exact supplied source_url.
+4. Preserve the supplied company and job title.
+5. India eligibility is already verified. Set it to true.
+6. Use "Not specified" for missing text fields.
+7. Use [] for missing skills.
+8. Return no duplicate jobs.
+9. Keep job_description concise, maximum 300 characters.
+10. Return no more than 8 skills per vacancy.
+11. Do not include Markdown or code fences.
+12. Do not add explanations outside the JSON object.
+13. Ensure every JSON string is properly closed.
+14. Return all supplied vacancies in the jobs array.
+15. Return compact JSON without unnecessary whitespace.
 """
 
     user_payload = {
+
         "target_industry": "IT / Software Development",
+
         "target_country": "India",
-        "search_keywords": keywords,
-        "eligible_job_pages": eligible_job_pages,
+
+        "requested_role": role,
+
+        "eligible_job_pages": compact_pages,
+
     }
 
     payload = {
+
         "model": OPENROUTER_MODEL,
+
         "messages": [
+
             {
                 "role": "system",
                 "content": system_prompt,
             },
+
             {
                 "role": "user",
                 "content": json.dumps(
                     user_payload,
-                    ensure_ascii=False
+                    ensure_ascii=False,
                 ),
             },
+
         ],
-        "temperature": 0.1,
-        "response_format": {
-            "type": "json_object"
-        },
+
+        "temperature": 0,
+
+        "max_tokens": 6000,
+
+        "stream": False,
+
     }
+
+    logger.info(
+        "Sending %s compact job records to OpenRouter.",
+        len(compact_pages),
+    )
 
     response = requests.post(
         OPENROUTER_URL,
@@ -475,92 +587,157 @@ Rules:
         timeout=180,
     )
 
+    try:
+
+        result = response.json()
+
+    except ValueError:
+
+        result = {}
+
     if not response.ok:
 
-        try:
-            error_data = response.json()
-        except ValueError:
-            error_data = {}
-
-        error_info = error_data.get("error", {})
+        error_info = result.get("error", {})
 
         if not isinstance(error_info, dict):
             error_info = {}
 
         provider_message = error_info.get(
             "message",
-            "No provider message supplied."
+            response.text[:1000] or "No provider message.",
         )
 
-        metadata = error_info.get("metadata", {})
-
-        if not isinstance(metadata, dict):
-            metadata = {}
-
-        limit_source = metadata.get("limit_source")
+        logger.error(
+            "OpenRouter HTTP error: status=%s message=%s",
+            response.status_code,
+            provider_message,
+        )
 
         if response.status_code == 429:
 
-            if limit_source == "openrouter_free_tier_daily":
-                detail = (
-                    "OpenRouter daily free-model request limit "
-                    "has been reached. Wait for the quota to "
-                    "reset and try again."
-                )
-            else:
-                detail = (
-                    "OpenRouter rate limit reached. "
-                    f"Provider message: {provider_message}"
-                )
-
             raise HTTPException(
                 status_code=429,
-                detail=detail
+                detail=(
+                    "OpenRouter rate limit or free quota reached. "
+                    f"Provider message: {provider_message}"
+                ),
             )
 
         raise RuntimeError(
-            f"OpenRouter request failed with HTTP "
-            f"{response.status_code}: {provider_message}"
+            f"OpenRouter HTTP {response.status_code}: "
+            f"{provider_message}"
         )
-
-    result = response.json()
 
     choices = result.get("choices") or []
 
     if not choices:
-        raise ValueError(
-            "OpenRouter returned no choices."
+
+        error_info = result.get("error", {})
+
+        if isinstance(error_info, dict):
+
+            provider_message = error_info.get(
+                "message",
+                "No provider message.",
+            )
+
+        else:
+
+            provider_message = str(error_info)
+
+        raise RuntimeError(
+            "OpenRouter returned no choices. "
+            f"Provider error: {provider_message}. "
+            f"Response ID: {result.get('id', 'unknown')}."
         )
 
-    ai_text = (
-        choices[0].get("message") or {}
-    ).get("content")
+    choice = choices[0] or {}
+
+    message = choice.get("message") or {}
+
+    ai_text = extract_openrouter_text(message)
 
     if not ai_text:
-        raise ValueError(
-            "OpenRouter returned empty content."
+
+        finish_reason = choice.get(
+            "finish_reason",
+            "not supplied",
         )
 
+        logger.error(
+            "OpenRouter returned empty content. "
+            "Finish reason=%s response_id=%s",
+            finish_reason,
+            result.get("id"),
+        )
+
+        raise RuntimeError(
+            "OpenRouter returned empty content. "
+            f"Finish reason: {finish_reason}. "
+            f"Response ID: {result.get('id', 'unknown')}."
+        )
+
+    ai_text = remove_markdown_fences(ai_text)
+
+    # Parse the complete JSON response.
     try:
+
         parsed = json.loads(ai_text)
+
     except json.JSONDecodeError as error:
-        raise ValueError(
-            "OpenRouter did not return valid JSON."
+
+        finish_reason = choice.get(
+            "finish_reason",
+            "not supplied",
+        )
+
+        logger.error(
+            "OpenRouter invalid JSON. "
+            "Finish reason=%s content_length=%s "
+            "response_id=%s ending=%s",
+            finish_reason,
+            len(ai_text),
+            result.get("id"),
+            ai_text[-500:],
+        )
+
+        if finish_reason == "length":
+
+            raise RuntimeError(
+                "OpenRouter truncated its output because the "
+                "provider reached its token limit. "
+                "Reduce the number of job detail pages and retry."
+            ) from error
+
+        raise RuntimeError(
+            "OpenRouter returned incomplete or invalid JSON. "
+            f"Finish reason: {finish_reason}. "
+            f"JSON error: {error.msg} at character {error.pos}. "
+            "Check logs/day35.log for response diagnostics."
         ) from error
+
+    if not isinstance(parsed, dict):
+
+        raise ValueError(
+            "OpenRouter response must be a JSON object."
+        )
 
     raw_jobs = parsed.get("jobs")
 
     if not isinstance(raw_jobs, list):
+
         raise ValueError(
             "OpenRouter response must contain a jobs array."
         )
 
+    # Validate source URLs against approved job pages.
     approved_pages = {
         page["source_url"]: page
         for page in eligible_job_pages
     }
 
-    jobs = []
+    validated_jobs = []
+
     seen_urls = set()
 
     for raw_job in raw_jobs:
@@ -571,6 +748,11 @@ Rules:
         source_url = raw_job.get("source_url")
 
         if source_url not in approved_pages:
+
+            logger.warning(
+                "Rejected unrecognized source URL from OpenRouter."
+            )
+
             continue
 
         if source_url in seen_urls:
@@ -584,28 +766,35 @@ Rules:
             approved["eligibility_reason"]
         )
 
-        job = JobVacancy.model_validate(raw_job)
+        validated_job = JobVacancy.model_validate(raw_job)
 
-        jobs.append(job)
+        validated_jobs.append(validated_job)
+
         seen_urls.add(source_url)
 
-    return jobs
+    logger.info(
+        "OpenRouter extraction completed: %s vacancies validated.",
+        len(validated_jobs),
+    )
+
+    return validated_jobs
 
 
-# --------------------------------------------------
-# 8. SAVE RESULTS
-# --------------------------------------------------
+# ==================================================
+# 11. SAVE RESULTS
+# ==================================================
 
 def save_results(output: dict) -> Path:
 
     output_path = RESULTS_DIR / "job_vacancies.json"
+
     temporary_path = RESULTS_DIR / "job_vacancies.tmp"
 
     temporary_path.write_text(
         json.dumps(
             output,
             indent=4,
-            ensure_ascii=False
+            ensure_ascii=False,
         ),
         encoding="utf-8",
     )
@@ -615,250 +804,339 @@ def save_results(output: dict) -> Path:
     return output_path
 
 
-# --------------------------------------------------
-# 9. AUTONOMOUS TALENT SCRAPING LOOP
-# --------------------------------------------------
+# ==================================================
+# 12. AUTONOMOUS TALENT SCRAPING LOOP
+# ==================================================
 
 @app.post(
     "/api/scrape-jobs",
-    response_model=JobSearchResponse
+    response_model=JobSearchResponse,
 )
 def scrape_jobs(request: JobSearchRequest):
 
     try:
 
-        source_url = str(request.source_url)
-
-        validate_himalayas_url(source_url)
-
-        parsed_source = urlparse(source_url)
-
-        if (
-            parsed_source.path.rstrip("/") == "/jobs"
-            and not parsed_source.query
-        ):
-            source_url = DEFAULT_SOURCE_URL
-
         if not CONTEXT_API_KEY:
+
             raise HTTPException(
                 status_code=500,
-                detail="CONTEXT_DEV_API_KEY is missing in .env."
+                detail="CONTEXT_DEV_API_KEY is missing in .env.",
             )
 
         if not OPENROUTER_API_KEY:
+
             raise HTTPException(
                 status_code=500,
-                detail="OPENROUTER_API_KEY is missing in .env."
+                detail="OPENROUTER_API_KEY is missing in .env.",
             )
 
+        role = next(
+            (
+                keyword.strip()
+                for keyword in request.keywords
+                if keyword.strip()
+            ),
+            "AI Engineer",
+        )
+
         logger.info(
-            "Day 35 run started: source=%s max_detail_pages=%s",
-            source_url,
+            "Day 35 started: role=%s max_details=%s",
+            role,
             request.max_pages,
         )
 
-        # Step 1: Scrape the listing page.
-        listing_markdown, listing_urls = (
-            context_crawl_one_page(source_url)
+        # ------------------------------------------
+        # STEP 1: HIMALAYAS JOB DISCOVERY
+        # ------------------------------------------
+
+        discovered_jobs, total_discovered = (
+            search_himalayas_jobs(role)
         )
 
-        listing_markdown = (
-            listing_markdown[:MAX_LISTING_CONTENT_LENGTH]
-        )
+        # ------------------------------------------
+        # STEP 2: INDIA ELIGIBILITY FILTER
+        # ------------------------------------------
 
-        # Step 2: Discover individual job URLs.
-        vacancy_urls = find_vacancy_urls(
-            listing_markdown
-        )
+        india_eligible_jobs = []
 
-        discovered_count = len(vacancy_urls)
+        for job in discovered_jobs:
 
-        selected_urls = vacancy_urls[
-            :request.max_pages
-        ]
+            eligible, reason = check_india_eligibility(job)
 
-        # Step 3: Scrape individual job detail pages.
-        scraped_job_pages = []
-        eligible_job_pages = []
+            if not eligible:
+                continue
 
-        total_detail_chars = 0
+            guid = job.get("guid")
 
-        for index, job_url in enumerate(
-            selected_urls,
-            start=1
-        ):
+            application_link = job.get("applicationLink")
 
-            try:
+            source_url = guid or application_link
 
-                detail_markdown, _ = (
-                    context_crawl_one_page(job_url)
-                )
-
-            except (
-                RuntimeError,
-                ValueError,
-                requests.exceptions.RequestException
-            ) as error:
+            if not source_url or not validate_job_url(source_url):
 
                 logger.warning(
-                    "Could not scrape vacancy %s: %s",
-                    job_url,
-                    error,
+                    "Skipping invalid job URL: %s",
+                    job.get("title"),
                 )
 
                 continue
 
-            detail_markdown = (
-                detail_markdown[:MAX_DETAIL_CONTENT_PER_JOB]
-            )
+            india_eligible_jobs.append({
+
+                "job_title": job.get(
+                    "title",
+                    "Not specified",
+                ),
+
+                "company": job.get(
+                    "companyName",
+                    "Not specified",
+                ),
+
+                "source_url": source_url,
+
+                "application_link": application_link,
+
+                "location_restrictions": (
+                    job.get("locationRestrictions") or []
+                ),
+
+                "seniority": job.get("seniority") or [],
+
+                "employment_type": job.get(
+                    "employmentType",
+                    "Not specified",
+                ),
+
+                "categories": job.get("categories") or [],
+
+                "salary": {
+
+                    "minimum": job.get("minSalary"),
+
+                    "maximum": job.get("maxSalary"),
+
+                    "currency": job.get("currency"),
+
+                    "period": job.get("salaryPeriod"),
+
+                },
+
+                "description_excerpt": job.get(
+                    "excerpt",
+                    "",
+                ),
+
+                "eligibility_reason": reason,
+
+            })
+
+        logger.info(
+            "India-eligible jobs in API results: %s",
+            len(india_eligible_jobs),
+        )
+
+        # ------------------------------------------
+        # STEP 3: SELECT DETAIL PAGES
+        # ------------------------------------------
+
+        selected_jobs = india_eligible_jobs[
+            :request.max_pages
+        ]
+
+        eligible_job_pages = []
+
+        scraped_count = 0
+
+        total_content_length = 0
+
+        # ------------------------------------------
+        # STEP 4: CONTEXT.DEV SCRAPING
+        # ------------------------------------------
+
+        for index, job in enumerate(
+            selected_jobs,
+            start=1,
+        ):
 
             remaining = (
                 MAX_TOTAL_DETAIL_CONTENT
-                - total_detail_chars
+                - total_content_length
             )
 
             if remaining <= 0:
                 break
 
-            detail_markdown = detail_markdown[:remaining]
+            try:
 
-            total_detail_chars += len(detail_markdown)
-
-            scraped_job_pages.append({
-                "source_url": job_url,
-                "markdown": detail_markdown,
-            })
-
-            location_requirements = (
-                extract_location_requirements(
-                    detail_markdown
+                markdown = context_crawl_one_page(
+                    job["source_url"]
                 )
-            )
 
-            is_eligible, eligibility_reason = (
-                determine_india_eligibility(
-                    location_requirements
-                )
-            )
+                markdown = markdown[
+                    :min(
+                        MAX_DETAIL_CONTENT_LENGTH,
+                        remaining,
+                    )
+                ]
 
-            if is_eligible:
+                total_content_length += len(markdown)
+
+                scraped_count += 1
 
                 eligible_job_pages.append({
-                    "source_url": job_url,
-                    "location_requirements_verified": (
-                        location_requirements
-                    ),
-                    "eligibility_reason": eligibility_reason,
-                    "markdown": detail_markdown,
+
+                    **job,
+
+                    "markdown": markdown,
+
                 })
 
-            logger.info(
-                "Vacancy %s/%s processed; India eligible=%s",
-                index,
-                len(selected_urls),
-                is_eligible,
-            )
+                logger.info(
+                    "Scraped job %s/%s: %s",
+                    index,
+                    len(selected_jobs),
+                    job["job_title"],
+                )
 
-        # Step 4: Extract only eligible vacancies with OpenRouter.
+            except (
+                requests.exceptions.RequestException,
+                ValueError,
+                RuntimeError,
+            ) as error:
+
+                logger.warning(
+                    "Could not scrape %s: %s",
+                    job["source_url"],
+                    error,
+                )
+
+                continue
+
+        # ------------------------------------------
+        # STEP 5: OPENROUTER AI EXTRACTION
+        # ------------------------------------------
+
         if eligible_job_pages:
 
             jobs = extract_jobs_with_openrouter(
                 eligible_job_pages,
-                request.keywords
+                role,
             )
 
         else:
 
             jobs = []
 
-            logger.info(
-                "No India-eligible pages found. "
+            logger.warning(
+                "No eligible job details were scraped. "
                 "OpenRouter request skipped."
             )
 
-        # Step 5: Save JSON output.
+        # ------------------------------------------
+        # STEP 6: BUILD RESPONSE
+        # ------------------------------------------
+
         output = {
+
             "industry": "IT / Software Development",
+
             "target_country": "India",
-            "source_url": source_url,
+
+            "source_url": DEFAULT_SOURCE_URL,
+
             "generated_at": datetime.now(
                 timezone.utc
             ).isoformat(),
 
-            "total_pages_scraped": (
-                1 + len(scraped_job_pages)
-            ),
+            "total_pages_scraped": scraped_count,
 
             "total_jobs_extracted": len(jobs),
+
             "total_india_eligible": len(jobs),
 
             "total_listing_pages_scraped": 1,
-            "total_job_pages_scraped": (
-                len(scraped_job_pages)
-            ),
 
-            "total_jobs_discovered": discovered_count,
+            "total_job_pages_scraped": scraped_count,
+
+            "total_jobs_discovered": total_discovered,
 
             "jobs": [
                 job.model_dump()
                 for job in jobs
             ],
+
         }
+
+        # ------------------------------------------
+        # STEP 7: SAVE JSON RESULTS
+        # ------------------------------------------
 
         save_results(output)
 
         logger.info(
-            "Day 35 completed: discovered=%s scraped=%s eligible=%s",
-            discovered_count,
-            len(scraped_job_pages),
+            "Day 35 completed: discovered=%s "
+            "India_candidates=%s scraped=%s extracted=%s",
+            total_discovered,
+            len(india_eligible_jobs),
+            scraped_count,
             len(jobs),
         )
 
         return output
 
     except HTTPException:
+
         raise
 
     except requests.exceptions.Timeout:
 
-        logger.exception("External API timeout")
+        logger.exception(
+            "External API timeout"
+        )
 
         raise HTTPException(
             status_code=504,
-            detail="An external API request timed out."
+            detail="An external API request timed out.",
         )
 
     except requests.exceptions.RequestException:
 
-        logger.exception("External API connection error")
+        logger.exception(
+            "External API connection error"
+        )
 
         raise HTTPException(
             status_code=502,
-            detail="Unable to connect to an external API."
+            detail="Unable to connect to an external API.",
         )
 
     except (ValueError, RuntimeError) as error:
 
-        logger.exception("Day 35 scraping failed")
+        logger.exception(
+            "Day 35 scraping failed"
+        )
 
         raise HTTPException(
             status_code=502,
-            detail=str(error)
+            detail=str(error),
         )
 
     except Exception:
 
-        logger.exception("Unexpected backend error")
+        logger.exception(
+            "Unexpected backend error"
+        )
 
         raise HTTPException(
             status_code=500,
-            detail="An unexpected backend error occurred."
+            detail="An unexpected backend error occurred.",
         )
 
 
-# --------------------------------------------------
-# 10. LOAD SAVED RESULTS
-# --------------------------------------------------
+# ==================================================
+# 13. LOAD SAVED RESULTS
+# ==================================================
 
 @app.get("/api/results")
 def get_saved_results():
@@ -866,9 +1144,10 @@ def get_saved_results():
     output_path = RESULTS_DIR / "job_vacancies.json"
 
     if not output_path.exists():
+
         raise HTTPException(
             status_code=404,
-            detail="No saved job results found."
+            detail="No saved job results found.",
         )
 
     return json.loads(
@@ -878,25 +1157,29 @@ def get_saved_results():
     )
 
 
-# --------------------------------------------------
-# 11. APPLICATION ENTRY POINT
-# --------------------------------------------------
+# ==================================================
+# 14. APPLICATION ENTRY POINT
+# ==================================================
 
 if __name__ == "__main__":
 
     import uvicorn
 
     print("=" * 55)
-    print("DAY 35 - AUTONOMOUS TALENT SCRAPING AGENT")
+
+    print(
+        "DAY 35 - AUTONOMOUS TALENT SCRAPING AGENT"
+    )
+
     print("=" * 55)
 
     print("Starting FastAPI server...")
+
     print("Dashboard:", DASHBOARD_URL)
 
-    # Open the browser automatically after server startup.
     threading.Timer(
         2.0,
-        lambda: webbrowser.open(DASHBOARD_URL)
+        lambda: webbrowser.open(DASHBOARD_URL),
     ).start()
 
     uvicorn.run(

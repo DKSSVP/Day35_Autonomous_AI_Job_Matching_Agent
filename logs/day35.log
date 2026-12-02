@@ -134,3 +134,189 @@ ValueError: OpenRouter returned empty content.
 2026-12-01 18:26:26,660 - INFO - Vacancy 4/5 processed; India eligible=True
 2026-12-01 18:26:38,180 - INFO - Vacancy 5/5 processed; India eligible=False
 2026-12-01 18:28:29,962 - INFO - Day 35 completed: discovered=20 scraped=5 eligible=4
+2026-12-02 09:43:52,999 - INFO - Day 35 run started: source=https://himalayas.app/jobs/worldwide/machine-learning max_detail_pages=5
+2026-12-02 09:43:55,905 - INFO - Vacancy 1/5 processed; India eligible=True
+2026-12-02 09:43:57,019 - INFO - Vacancy 2/5 processed; India eligible=True
+2026-12-02 09:43:58,508 - INFO - Vacancy 3/5 processed; India eligible=True
+2026-12-02 09:43:59,637 - INFO - Vacancy 4/5 processed; India eligible=True
+2026-12-02 09:44:01,136 - INFO - Vacancy 5/5 processed; India eligible=False
+2026-12-02 09:45:05,946 - INFO - Day 35 completed: discovered=20 scraped=5 eligible=4
+2026-12-02 10:03:57,818 - INFO - Day 35 run started: source=https://himalayas.app/jobs/india max_detail_pages=5
+2026-12-02 10:04:09,023 - ERROR - Context.dev returned HTTP 404 for https://himalayas.app/jobs/india
+2026-12-02 10:04:09,024 - ERROR - Day 35 scraping failed
+Traceback (most recent call last):
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 662, in scrape_jobs
+    context_crawl_one_page(source_url)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 209, in context_crawl_one_page
+    raise RuntimeError(
+    ...<2 lines>...
+    )
+RuntimeError: Context.dev request failed with HTTP 404.
+2026-12-02 10:04:40,497 - INFO - Day 35 run started: source=https://himalayas.app/jobs/india max_detail_pages=5
+2026-12-02 10:04:51,734 - ERROR - Context.dev returned HTTP 404 for https://himalayas.app/jobs/india
+2026-12-02 10:04:51,735 - ERROR - Day 35 scraping failed
+Traceback (most recent call last):
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 662, in scrape_jobs
+    context_crawl_one_page(source_url)
+    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 209, in context_crawl_one_page
+    raise RuntimeError(
+    ...<2 lines>...
+    )
+RuntimeError: Context.dev request failed with HTTP 404.
+2026-12-02 10:12:46,317 - INFO - Day 35 started: role=AI Engineer source=https://himalayas.app/jobs/worldwide/machine-learning max_pages=5
+2026-12-02 10:12:48,049 - INFO - Role 'AI Engineer': 0 matching listing links found
+2026-12-02 10:12:48,049 - INFO - No matching India-eligible pages found. OpenRouter request skipped.
+2026-12-02 10:12:48,051 - INFO - Day 35 completed: role=AI Engineer discovered=0 scraped=0 extracted=0
+2026-12-02 10:20:18,624 - INFO - Day 35 started: role=AI Engineer max_details=5
+2026-12-02 10:20:18,626 - INFO - Searching Himalayas: role=AI Engineer country=IN
+2026-12-02 10:20:19,562 - INFO - Himalayas returned 20 jobs on page 1; total=884
+2026-12-02 10:20:19,564 - INFO - India-eligible jobs in API results: 20
+2026-12-02 10:20:34,523 - INFO - Scraped job 1/5: Staff AI Engineer
+2026-12-02 10:20:47,321 - INFO - Scraped job 2/5: Manager, AI Engineering
+2026-12-02 10:21:01,016 - INFO - Scraped job 3/5: AI Engineer – Agentic AI & Cloud Discovery
+2026-12-02 10:21:13,532 - INFO - Scraped job 4/5: Google Cloud AI/ML Engineer
+2026-12-02 10:21:25,677 - INFO - Scraped job 5/5: AI/ML Engineer - Fully Remote | Upto $85/hr
+2026-12-02 10:21:25,678 - INFO - Sending 5 eligible jobs to OpenRouter.
+2026-12-02 10:21:57,822 - ERROR - Day 35 scraping failed
+Traceback (most recent call last):
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 719, in scrape_jobs
+    jobs = extract_jobs_with_openrouter(
+        eligible_job_pages,
+        role,
+    )
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 471, in extract_jobs_with_openrouter
+    raise ValueError(
+        "OpenRouter returned empty content."
+    )
+ValueError: OpenRouter returned empty content.
+2026-12-02 10:25:19,810 - INFO - Day 35 started: role=AI Engineer max_details=5
+2026-12-02 10:25:19,810 - INFO - Searching Himalayas: role=AI Engineer country=IN
+2026-12-02 10:25:20,793 - INFO - Himalayas returned 20 jobs on page 1; total=884
+2026-12-02 10:25:20,795 - INFO - India-eligible jobs in API results: 20
+2026-12-02 10:25:22,386 - INFO - Scraped job 1/5: Staff AI Engineer
+2026-12-02 10:25:24,032 - INFO - Scraped job 2/5: Manager, AI Engineering
+2026-12-02 10:25:25,270 - INFO - Scraped job 3/5: AI Engineer – Agentic AI & Cloud Discovery
+2026-12-02 10:25:26,554 - INFO - Scraped job 4/5: Google Cloud AI/ML Engineer
+2026-12-02 10:25:27,916 - INFO - Scraped job 5/5: AI/ML Engineer - Fully Remote | Upto $85/hr
+2026-12-02 10:25:27,917 - INFO - Sending 5 eligible jobs to OpenRouter using model openrouter/free.
+2026-12-02 10:26:33,871 - ERROR - OpenRouter returned non-JSON content: {
+  "jobs": [
+    {
+      "job_title": "Staff AI Engineer",
+      "company": "Orbitshift.ai",
+      "location": "India",
+      "skills": [
+        "Python",
+        "LLM",
+        "GenAI",
+        "RAG",
+        "Agentic AI",
+        "OpenSearch",
+        "AWS",
+        "PostgreSQL",
+        "Embeddings",
+        "Model Orchestration",
+        "Prompt Engineering",
+        "Distributed Systems",
+        "Event Driven Architecture",
+        "AI",
+        "Vector Stores",
+        "AI Prompting",
+        "Fine Tuning",
+        "Backend Engineering",
+        "Containerization",
+        "Observability",
+        "CI CD",
+        "GuardRails",
+        "Agentic AI",
+        "Durable",
+        "PEFT"
+      ],
+      "experience": "10+ years",
+      "job_description": "The Staff AI Engineer at Orbitshift.ai will set the AI technical strategy and multi\u2011quarter roadmap, define standards and guardrails, and act as the internal authority on AI. Responsibilities include translating business problems into AI system designs, selecting appropriate models and approaches, balancing quality, cost and latency, and owning production pipelines, observability, guardrails and cost control. The role requires deep backend and distributed\u2011systems expertise, hands\u2011on experience with LLM/ML pipelines, and strong communication skills to influence product and engineering teams.",
+      "source_url": "https://himalayas.app/companies/orbitshift-ai/jobs/staff-ai-engineer",
+      "india_eligible": true,
+      "el
+2026-12-02 10:26:33,876 - ERROR - Day 35 scraping failed
+Traceback (most recent call last):
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 598, in extract_jobs_with_openrouter
+    parsed = json.loads(ai_text)
+  File "C:\Users\HR_Exe\AppData\Local\Programs\Python\Python313\Lib\json\__init__.py", line 346, in loads
+    return _default_decoder.decode(s)
+           ~~~~~~~~~~~~~~~~~~~~~~~^^^
+  File "C:\Users\HR_Exe\AppData\Local\Programs\Python\Python313\Lib\json\decoder.py", line 345, in decode
+    obj, end = self.raw_decode(s, idx=_w(s, 0).end())
+               ~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HR_Exe\AppData\Local\Programs\Python\Python313\Lib\json\decoder.py", line 361, in raw_decode
+    obj, end = self.scan_once(s, idx)
+               ~~~~~~~~~~~~~~^^^^^^^^
+json.decoder.JSONDecodeError: Unterminated string starting at: line 38 column 7 (char 1497)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 867, in scrape_jobs
+    jobs = extract_jobs_with_openrouter(
+        eligible_job_pages,
+        role,
+    )
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 607, in extract_jobs_with_openrouter
+    raise ValueError(
+    ...<2 lines>...
+    ) from error
+ValueError: OpenRouter returned content, but it was not valid JSON. JSON error: Unterminated string starting at at character 1497.
+2026-12-02 10:37:14,654 - INFO - Day 35 started: role=Machine Learning Engineer max_details=5
+2026-12-02 10:37:14,654 - INFO - Searching Himalayas: role=Machine Learning Engineer country=IN
+2026-12-02 10:37:17,809 - INFO - Himalayas returned 20 jobs on page 1; total=243
+2026-12-02 10:37:17,814 - INFO - India-eligible jobs in API results: 15
+2026-12-02 10:37:35,140 - INFO - Scraped job 1/5: Machine Learning Engineer
+2026-12-02 10:37:50,280 - INFO - Scraped job 2/5: Senior Machine Learning Engineer
+2026-12-02 10:38:07,663 - INFO - Scraped job 3/5: Machine Learning Engineer
+2026-12-02 10:38:20,985 - INFO - Scraped job 4/5: Machine Learning Engineer
+2026-12-02 10:38:38,753 - INFO - Scraped job 5/5: Principal Machine Learning Engineer
+2026-12-02 10:38:38,753 - INFO - Sending 5 eligible jobs to OpenRouter using model openrouter/free.
+2026-12-02 10:39:09,085 - ERROR - OpenRouter empty content: provider=Nvidia finish_reason=length message_keys=['role', 'content', 'refusal', 'reasoning', 'reasoning_details'] usage={'prompt_tokens': 15028, 'completion_tokens': 4000, 'total_tokens': 19028, 'cost': 0, 'is_byok': False, 'prompt_tokens_details': {'cached_tokens': 0, 'cache_write_tokens': 0, 'audio_tokens': 0, 'video_tokens': 0}, 'cost_details': {'upstream_inference_cost': 0, 'upstream_inference_prompt_cost': 0, 'upstream_inference_completions_cost': 0}, 'completion_tokens_details': {'reasoning_tokens': 4000, 'image_tokens': 0, 'audio_tokens': 0}} response_id=gen-1796188120-290sZyyO8kPoAY1bHuCU
+2026-12-02 10:39:09,086 - ERROR - Day 35 scraping failed
+Traceback (most recent call last):
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 867, in scrape_jobs
+    jobs = extract_jobs_with_openrouter(
+        eligible_job_pages,
+        role,
+    )
+  File "C:\Users\HR_Exe\Desktop\Craftechco\GEN-AI\Day to Day tasks\Day35_Autonomous_AI_Job_Matching_Agent\backend\main.py", line 582, in extract_jobs_with_openrouter
+    raise RuntimeError(detail)
+RuntimeError: OpenRouter returned an empty message.content. Provider/model: Nvidia; finish_reason: length; message fields: ['role', 'content', 'refusal', 'reasoning', 'reasoning_details']; reasoning present: True; refusal: none; response ID: gen-1796188120-290sZyyO8kPoAY1bHuCU. The provider likely reached its output-token limit.
+2026-12-02 12:22:42,062 - INFO - Day 35 started: role=AI Engineer max_details=3
+2026-12-02 12:22:42,065 - INFO - Searching Himalayas: role=AI Engineer country=IN
+2026-12-02 12:22:43,526 - INFO - Himalayas returned 20 jobs on page 1; total=884
+2026-12-02 12:22:43,529 - INFO - India-eligible jobs in API results: 20
+2026-12-02 12:22:46,155 - INFO - Scraped job 1/3: Staff AI Engineer
+2026-12-02 12:22:47,322 - INFO - Scraped job 2/3: Manager, AI Engineering
+2026-12-02 12:22:49,580 - INFO - Scraped job 3/3: AI Engineer – Agentic AI & Cloud Discovery
+2026-12-02 12:22:49,581 - INFO - Sending 3 compact job records to OpenRouter.
+2026-12-02 12:23:05,158 - INFO - OpenRouter extraction completed: 3 vacancies validated.
+2026-12-02 12:23:05,164 - INFO - Day 35 completed: discovered=884 India_candidates=20 scraped=3 extracted=3
+2026-12-02 12:23:26,250 - INFO - Day 35 started: role=Java max_details=3
+2026-12-02 12:23:26,250 - INFO - Searching Himalayas: role=Java country=IN
+2026-12-02 12:23:27,440 - INFO - Himalayas returned 20 jobs on page 1; total=569
+2026-12-02 12:23:27,442 - INFO - India-eligible jobs in API results: 18
+2026-12-02 12:24:05,418 - INFO - Scraped job 1/3: Java Lead
+2026-12-02 12:24:40,270 - INFO - Scraped job 2/3: Java Devloper
+2026-12-02 12:25:16,374 - INFO - Scraped job 3/3: Java Full Stack Developer, 6-12 years of experience, Work from Home
+2026-12-02 12:25:16,375 - INFO - Sending 3 compact job records to OpenRouter.
+2026-12-02 12:25:23,942 - INFO - OpenRouter extraction completed: 3 vacancies validated.
+2026-12-02 12:25:23,948 - INFO - Day 35 completed: discovered=569 India_candidates=18 scraped=3 extracted=3
+2026-12-02 12:44:33,798 - INFO - Day 35 started: role=AI Engineer max_details=5
+2026-12-02 12:44:33,799 - INFO - Searching Himalayas: role=AI Engineer country=IN
+2026-12-02 12:44:35,128 - INFO - Himalayas returned 20 jobs on page 1; total=884
+2026-12-02 12:44:35,130 - INFO - India-eligible jobs in API results: 20
+2026-12-02 12:44:37,115 - INFO - Scraped job 1/5: Staff AI Engineer
+2026-12-02 12:44:38,256 - INFO - Scraped job 2/5: Manager, AI Engineering
+2026-12-02 12:44:39,305 - INFO - Scraped job 3/5: AI Engineer – Agentic AI & Cloud Discovery
+2026-12-02 12:44:41,311 - INFO - Scraped job 4/5: Google Cloud AI/ML Engineer
+2026-12-02 12:44:42,609 - INFO - Scraped job 5/5: AI/ML Engineer - Fully Remote | Upto $85/hr
+2026-12-02 12:44:42,610 - INFO - Sending 5 compact job records to OpenRouter.
+2026-12-02 12:45:25,987 - INFO - OpenRouter extraction completed: 5 vacancies validated.
+2026-12-02 12:45:25,994 - INFO - Day 35 completed: discovered=884 India_candidates=20 scraped=5 extracted=5
